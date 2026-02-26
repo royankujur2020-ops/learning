@@ -1,0 +1,39 @@
+import pandas as pd
+import numpy as np
+
+
+# Create the Dictionary
+data = {
+    'Student': ['Amit', 'Priya', 'Rahul', 'Neha', 'Bot'],
+    'Math': [85, 90, 78, np.nan, 100],  # Priya missed the exam
+    'Science': [90, 95, np.nan, 80, 100], # Rahul missed the exam
+    'Fees': [5000, 5000, 2500, 5000, 0],
+    'Junk': ['X', 'Y', 'X', 'Y', 'Z']
+}
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+print(df)
+# 1. See the top 5 rows
+print(df.head())
+
+# 2. See the Statistics (Mean, Min, Max)
+print(df.describe())
+
+# 3. Check for Missing Values (Crucial!)
+print(df.isnull().sum())
+
+# 1. Fill missing Math marks with the Average
+avg = df['Math'].mean()
+df['Math'] = df['Math'].fillna(avg)
+# 2. Fill missing Science marks with 0 (Absent)
+df['Science'] = df['Science'].fillna(0)
+df = df.drop(columns=['Junk'])
+
+# 2. Create a 'Total_Score' Column (Math + Science)
+df['Total_Score'] = df['Math'] + df['Science']
+
+print(df)
+# index=False removes the 0,1,2,3... row numbers
+df.to_csv('final_report.csv', index=False)
+print("File Saved Successfully!")
